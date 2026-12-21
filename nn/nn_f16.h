@@ -928,7 +928,7 @@ void nn_mm_f16(Tensor2D_F16 *y, const Tensor2D_F16 *x1, const Tensor2D_F16 *x2) 
           size_t vl = __riscv_vsetvl_e16m1(k);
           vfloat16m1_t vec_x1 = __riscv_vle16_v_f16m1(x1_row, vl);
           vfloat16m1_t vec_x2 = __riscv_vlse16_v_f16m1(x2_col, p * sizeof(float16_t), vl);
-          vec_sum = __riscv_vfmacc_vv_f16m1(vec_sum, vec_x1, vec_x2, vl);
+          vec_sum = __riscv_vfmacc_vv_f16m1_tu(vec_sum, vec_x1, vec_x2, vl);
 
           x1_row += vl;
           x2_col += vl * p;
@@ -993,7 +993,7 @@ void nn_addmm_f16(Tensor2D_F16 *y, const Tensor2D_F16 *c, const Tensor2D_F16 *x1
           size_t vl = __riscv_vsetvl_e16m1(k);
           vfloat16m1_t vec_x1 = __riscv_vle16_v_f16m1(x1_row, vl);
           vfloat16m1_t vec_x2 = __riscv_vlse16_v_f16m1(x2_col, p * sizeof(float16_t), vl);
-          vec_sum = __riscv_vfmacc_vv_f16m1(vec_sum, vec_x1, vec_x2, vl);
+          vec_sum = __riscv_vfmacc_vv_f16m1_tu(vec_sum, vec_x1, vec_x2, vl);
 
           x1_row += vl;
           x2_col += vl * p;
@@ -1068,7 +1068,7 @@ void nn_linear_f16(Tensor2D_F16 *y, const Tensor2D_F16 *x, const Tensor2D_F16 *w
           size_t vl = __riscv_vsetvl_e16m1(n);
           vfloat16m1_t vec_x = __riscv_vle16_v_f16m1(x_data, vl);
           vfloat16m1_t vec_w = __riscv_vle16_v_f16m1(weight_row, vl);
-          vec_sum = __riscv_vfmacc_vv_f16m1(vec_sum, vec_x, vec_w, vl);
+          vec_sum = __riscv_vfmacc_vv_f16m1_tu(vec_sum, vec_x, vec_w, vl);
 
           x_data += vl;
           weight_row += vl;

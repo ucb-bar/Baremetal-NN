@@ -1520,7 +1520,7 @@ void nn_mm_f32(Tensor2D_F32 *y, const Tensor2D_F32 *x1, const Tensor2D_F32 *x2) 
           size_t vl = __riscv_vsetvl_e32m1(k);
           vfloat32m1_t vec_x1 = __riscv_vle32_v_f32m1(x1_row, vl);
           vfloat32m1_t vec_x2 = __riscv_vlse32_v_f32m1(x2_col, p * sizeof(float), vl);
-          vec_sum = __riscv_vfmacc_vv_f32m1(vec_sum, vec_x1, vec_x2, vl);
+          vec_sum = __riscv_vfmacc_vv_f32m1_tu(vec_sum, vec_x1, vec_x2, vl);
 
           x1_row += vl;
           x2_col += vl * p;
@@ -1587,7 +1587,7 @@ void nn_addmm_f32(Tensor2D_F32 *y, const Tensor2D_F32 *c, const Tensor2D_F32 *x1
           size_t vl = __riscv_vsetvl_e32m1(k);
           vfloat32m1_t vec_x1 = __riscv_vle32_v_f32m1(x1_row, vl);
           vfloat32m1_t vec_x2 = __riscv_vlse32_v_f32m1(x2_col, p * sizeof(float), vl);
-          vec_sum = __riscv_vfmacc_vv_f32m1(vec_sum, vec_x1, vec_x2, vl);
+          vec_sum = __riscv_vfmacc_vv_f32m1_tu(vec_sum, vec_x1, vec_x2, vl);
 
           x1_row += vl;
           x2_col += vl * p;
@@ -1660,7 +1660,7 @@ void nn_linear_f32(Tensor2D_F32 *y, const Tensor2D_F32 *x, const Tensor2D_F32 *w
           size_t vl = __riscv_vsetvl_e32m1(n);
           vfloat32m1_t vec_x = __riscv_vle32_v_f32m1(x_data, vl);
           vfloat32m1_t vec_w = __riscv_vle32_v_f32m1(weight_row, vl);
-          vec_sum = __riscv_vfmacc_vv_f32m1(vec_sum, vec_x, vec_w, vl);
+          vec_sum = __riscv_vfmacc_vv_f32m1_tu(vec_sum, vec_x, vec_w, vl);
 
           x_data += vl;
           weight_row += vl;
