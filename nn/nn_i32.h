@@ -441,12 +441,12 @@ void nn_add1d_i32(Tensor1D_I32 *y, const Tensor1D_I32 *x1, const Tensor1D_I32 *x
   int32_t *x2_data = x2->data;
   int32_t *y_data = y->data;
 
-  #ifdef CONFIG_BACKEND_RISCV_VECTOR
+  #ifdef CONFIG_BACKEND_RISCV_V
     while (n > 0) {
-      size_t vl = __riscv_vsetvl_e8m1(n);
+      size_t vl = __riscv_vsetvl_e32m1(n);
       vint32m1_t vec_x1 = __riscv_vle32_v_i32m1(x1_data, vl);
       vint32m1_t vec_x2 = __riscv_vle32_v_i32m1(x2_data, vl);
-      vint32m1_t vec_y = __riscv_vfadd_vv_i32m1(vec_x1, vec_x2, vl);
+      vint32m1_t vec_y = __riscv_vadd_vv_i32m1(vec_x1, vec_x2, vl);
       __riscv_vse32_v_i32m1(y_data, vec_y, vl);
       x1_data += vl;
       x2_data += vl;
@@ -482,12 +482,12 @@ void nn_add2d_i32(Tensor2D_I32 *y, const Tensor2D_I32 *x1, const Tensor2D_I32 *x
   int32_t *x2_data = x2->data;
   int32_t *y_data = y->data;
 
-  #ifdef CONFIG_BACKEND_RISCV_VECTOR
+  #ifdef CONFIG_BACKEND_RISCV_V
     while (n > 0) {
-      size_t vl = __riscv_vsetvl_e8m1(n);
+      size_t vl = __riscv_vsetvl_e32m1(n);
       vint32m1_t vec_x1 = __riscv_vle32_v_i32m1(x1_data, vl);
       vint32m1_t vec_x2 = __riscv_vle32_v_i32m1(x2_data, vl);
-      vint32m1_t vec_y = __riscv_vfadd_vv_i32m1(vec_x1, vec_x2, vl);
+      vint32m1_t vec_y = __riscv_vadd_vv_i32m1(vec_x1, vec_x2, vl);
       __riscv_vse32_v_i32m1(y_data, vec_y, vl);
       x1_data += vl;
       x2_data += vl;
